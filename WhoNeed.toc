@@ -1,0 +1,24 @@
+## Interface: 16001
+## Title: WhoNeed
+## Notes: Shows who picked Need, Greed or Pass on every loot roll and who won, without touching the game's loot windows.
+## Notes-esES: Muestra quién eligió Necesidad, Codicia o Pasar en cada tirada de botín y quién ganó, sin tocar las ventanas del juego.
+## Notes-esMX: Muestra quién eligió Necesidad, Codicia o Pasar en cada tirada de botín y quién ganó, sin tocar las ventanas del juego.
+## Notes-ptBR: Mostra quem escolheu Necessidade, Ganância ou Passar em cada rolagem de saque e quem ganhou, sem mexer nas janelas do jogo.
+## Author: GG Forge
+## Version: 0.1.0
+## IconTexture: Interface\AddOns\WhoNeed\Media\Icon
+## X-Website: https://gg-forge.com
+## X-License: MIT
+## SavedVariablesPerCharacter: WhoNeedDB
+## AllowLoadGameType: camelot
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+
+Locales.lua
+Brand.lua
+Rolls.lua
+Panel.lua
+Core.lua
