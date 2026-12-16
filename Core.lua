@@ -97,7 +97,7 @@ local function CreateMainFrame()
 
     f.checks = {
         Check(f, L.OPT_ANNOUNCE, "announce", -24),
-        Check(f, L.OPT_PASSNAMES, "passNames", -48),
+        Check(f, L.OPT_HOVER, "hoverOpen", -48),
     }
     f.move = Button(f, L.MOVE, 8, function()
         ns.SetUnlocked(not ns.IsUnlocked())
@@ -180,8 +180,10 @@ events:SetScript("OnEvent", function(self, event, ...)
         db = WhoNeedDB
         db.minimap = db.minimap or {}
         if db.announce == nil then db.announce = true end
-        if db.passNames == nil then db.passNames = false end
+        if db.hoverOpen == nil then db.hoverOpen = false end
+        db.passNames = nil -- 0.1.0: ya no hace falta, la lista enseña a todos
         ns.db = db
+        ns.HookLootFrames()
         CreateMinimapIcon()
         self:UnregisterEvent("ADDON_LOADED")
         for _, e in ipairs(EVENTS) do

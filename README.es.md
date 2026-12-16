@@ -4,7 +4,7 @@
 
 Addon para WoW Forever (cliente 1.60, Interface 16001), hecho por [GG Forge](https://gg-forge.com/?ref=whoneed). En inglés, español y portugués.
 
-Muestra quién eligió Necesidad, Secundaria, Transfiguración, Codicia o Pasar en cada tirada de botín del grupo, quién falta por elegir y, al acabar, quién ganó y con qué número. Lee el historial de botín del propio juego y nunca toca sus ventanas de botín: no choca con addons de interfaz y nunca deja una zona donde no se pueda hacer clic ni girar la cámara.
+Una barra fina bajo cada ventana de tirada del juego dice quién gana o quién ganó y con qué número; con un clic se abre la lista de todos los jugadores con su elección (Principal, Secundaria, Transfiguración, Codicia o Pasar), su número y su clase. Lee el historial de botín del propio juego y nunca toca sus ventanas de botín: no choca con addons de interfaz y nunca deja una zona donde no se pueda hacer clic ni girar la cámara.
 
 ## Uso
 - `/whoneed` o el icono del minimapa: ajustes.

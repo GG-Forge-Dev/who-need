@@ -223,6 +223,7 @@ end
 function ns.Sample()
     Quiet("sample:1", SampleInfo(1, 19019))
     Quiet("sample:2", SampleInfo(1, 17182))
+    ns.OpenList("sample:1")
     C_Timer.After(4, function()
         if Find("sample:1") then Quiet("sample:1", SampleInfo(2, 19019)) end
     end)

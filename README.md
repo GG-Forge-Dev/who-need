@@ -4,7 +4,7 @@
 
 Addon for WoW Forever (client 1.60, Interface 16001), made by [GG Forge](https://gg-forge.com/en/?ref=whoneed). In English, Spanish and Portuguese.
 
-Shows who picked Need, Off-spec, Transmog, Greed or Pass on every group loot roll, who is still choosing, and when it ends, who won and with what roll. It reads the game's own loot history and never touches the game's loot windows, so it does not clash with UI addons and never leaves a dead zone where you cannot click or turn the camera.
+A thin bar under each of the game's loot roll windows shows who is winning or who won with what roll; click it to open the list of every player with their choice (Main spec, Off-spec, Transmog, Greed or Pass), roll and class. It reads the game's own loot history and never touches the game's loot windows, so it does not clash with UI addons and never leaves a dead zone where you cannot click or turn the camera.
 
 ## Usage
 - `/whoneed` or the minimap icon: settings.

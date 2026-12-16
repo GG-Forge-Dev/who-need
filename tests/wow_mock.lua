@@ -241,3 +241,26 @@ function WOW.drop(enc, list, item, rolls, winner, allPassed)
     }
     WOW.fire("LOOT_HISTORY_UPDATE_DROP", enc, list)
 end
+
+-- Ventanas de tirada del juego (GroupLootFrame1..4) y su objeto.
+function Object:SetAtlas(a) self.atlas = a end
+function Object:GetFrameStrata() return self.strata or "MEDIUM" end
+function Object:SetFrameStrata(s) self.strata = s end
+CLASS_ICON_TCOORDS = { WARRIOR = { 0, 0.25, 0, 0.25 }, MAGE = { 0.25, 0.5, 0, 0.25 },
+    SHAMAN = { 0.25, 0.5, 0.25, 0.5 }, PRIEST = { 0.5, 0.75, 0.25, 0.5 } }
+WOW.rollLinks = {}
+function GetLootRollItemLink(rollID) return WOW.rollLinks[rollID] end
+for i = 1, 4 do
+    local f = CreateFrame("Frame", "GroupLootFrame" .. i, UIParent)
+    f:SetSize(277, 67)
+    f.strata = "DIALOG"
+    f.shown = false
+end
+-- Abre la ventana de tirada i del juego para rollID con ese objeto (id de objeto).
+function WOW.openRoll(i, rollID, itemID)
+    local f = _G["GroupLootFrame" .. i]
+    f.rollID = rollID
+    WOW.rollLinks[rollID] = "|cffa335ee|Hitem:" .. itemID .. "::::::::60:::::|h[x]|h|r"
+    f:Show()
+end
+function WOW.closeRoll(i) _G["GroupLootFrame" .. i]:Hide() end
