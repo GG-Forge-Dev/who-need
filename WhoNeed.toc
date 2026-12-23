@@ -7,6 +7,8 @@
 ## Author: GG Forge
 ## Version: 0.2.0
 ## IconTexture: Interface\AddOns\WhoNeed\Media\Icon
+## X-Curse-Project-ID: 1898266
+## X-Wago-ID: aNe9bbN2
 ## X-Website: https://gg-forge.com
 ## X-License: MIT
 ## SavedVariablesPerCharacter: WhoNeedDB
