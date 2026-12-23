@@ -2,6 +2,7 @@
 --   Brand.AddLogo(frame)     logo de fondo muy tenue (solo se carga con la ventana abierta)
 --   Brand.AddCredit(frame)   "Desarrollado por GG Forge" con el icono, abajo a la derecha;
 --                            al pulsarlo enseña la web en una caja lista para copiar
+--   Brand.Tip(control, título, texto, etiqueta)  ayuda al pasar el ratón por un control
 --   Brand.TooltipLine(tip)   línea gris "GG Forge · gg-forge.com" para el tooltip
 --   Brand.SidePanel(frame)   panel junto a una ventana del juego (la subasta): de los
 --                            addons de GG Forge solo se ve uno a la vez
@@ -41,7 +42,7 @@ function Brand.AddCredit(frame)
     credit:SetSize(150, 18)
     credit:SetPoint("BOTTOMRIGHT", -8, 6)
     local icon = credit:CreateTexture(nil, "ARTWORK")
-    icon:SetTexture(Brand.MEDIA .. "Icon")
+    icon:SetTexture(Brand.MEDIA .. "Logo")
     icon:SetSize(16, 16)
     icon:SetPoint("RIGHT")
     local text = credit:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -85,6 +86,25 @@ function Brand.AddCredit(frame)
         box:HighlightText()
     end)
     return credit
+end
+
+-- Ayuda al pasar el ratón: para qué sirve ese control. text puede ser una función
+-- (si cambia con el estado). También sale con el botón en gris. En una casilla,
+-- label es su texto: al pasar por él o pulsarlo cuenta como la casilla.
+function Brand.Tip(control, title, text, label)
+    assert(title and text, "Brand.Tip: falta el texto de la ayuda")
+    if control.SetMotionScriptsWhileDisabled then control:SetMotionScriptsWhileDisabled(true) end
+    if label then control:SetHitRectInsets(0, -4 - label:GetStringWidth(), 0, 0) end
+    control:HookScript("OnEnter", function(self)
+        local body = text
+        if type(body) == "function" then body = body(self) end
+        if not body then return end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(type(title) == "function" and title(self) or title, 1, 0.82, 0)
+        GameTooltip:AddLine(body, 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    control:HookScript("OnLeave", function() GameTooltip:Hide() end)
 end
 
 function Brand.TooltipLine(tip)

@@ -12,6 +12,11 @@ local TEXTS = {
     -- Inglés
     {
         DEVELOPED = "Developed by GG Forge",
+        OPT_ANNOUNCE_TIP = "When a roll ends, writes the winner and their number in your chat. Only you see it.",
+        OPT_HOVER_TIP = "Point at the bar to see what each player chose. Off: the list opens with a click.",
+        MOVE_TIP = "Unlocks the panel so you can drag it anywhere. Click again to lock it.",
+        TEST_TIP = "Shows a made-up roll to see how the panel looks. Nothing is sent to anyone.",
+        RESET_TIP = "Puts the panel back in its original place.",
         COPY = "Ctrl+C to copy, Escape to close",
         HELP = "/whoneed: settings. /whoneed move: move the panel. /whoneed test: show a sample roll. /whoneed reset: panel back to its place. /whoneed minimap: show or hide the minimap icon.",
         TIP = "Click: settings.",
@@ -44,6 +49,11 @@ local TEXTS = {
     -- Español
     {
         DEVELOPED = "Desarrollado por GG Forge",
+        OPT_ANNOUNCE_TIP = "Al terminar una tirada, escribe en tu chat quién ganó y su número. Solo lo ves tú.",
+        OPT_HOVER_TIP = "Pasa el ratón por la barra para ver qué eligió cada jugador. Apagado: la lista se abre con un clic.",
+        MOVE_TIP = "Suelta el panel para que lo arrastres donde quieras. Vuelve a pulsarlo para fijarlo.",
+        TEST_TIP = "Enseña una tirada inventada para ver cómo queda el panel. No se envía nada a nadie.",
+        RESET_TIP = "Devuelve el panel a su sitio original.",
         COPY = "Ctrl+C para copiar, Escape para cerrar",
         HELP = "/whoneed: ajustes. /whoneed move: mover el panel. /whoneed test: ver una tirada de ejemplo. /whoneed reset: el panel vuelve a su sitio. /whoneed minimap: muestra u oculta el icono del minimapa.",
         TIP = "Clic: ajustes.",
@@ -76,6 +86,11 @@ local TEXTS = {
     -- Portugués
     {
         DEVELOPED = "Desenvolvido por GG Forge",
+        OPT_ANNOUNCE_TIP = "Quando uma rolagem termina, escreve no seu chat quem ganhou e o número. Só você vê.",
+        OPT_HOVER_TIP = "Passe o mouse na barra para ver o que cada jogador escolheu. Desligado: a lista abre com um clique.",
+        MOVE_TIP = "Solta o painel para você arrastar aonde quiser. Clique de novo para fixar.",
+        TEST_TIP = "Mostra uma rolagem inventada para ver como fica o painel. Nada é enviado a ninguém.",
+        RESET_TIP = "Devolve o painel ao lugar original.",
         COPY = "Ctrl+C para copiar, Escape para fechar",
         HELP = "/whoneed: ajustes. /whoneed move: mover o painel. /whoneed test: ver uma rolagem de exemplo. /whoneed reset: o painel volta ao lugar. /whoneed minimap: mostra ou oculta o ícone do minimapa.",
         TIP = "Clique: ajustes.",

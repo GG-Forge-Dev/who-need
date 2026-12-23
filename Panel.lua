@@ -313,6 +313,7 @@ local function CreatePanel()
         local point, _, relPoint, x, y = panel:GetPoint()
         ns.db.pos = { point, relPoint, x, y }
     end)
+    ns.Brand.Tip(handle, ADDON, L.MOVING)
     handle:Hide()
     panel:Hide()
 end

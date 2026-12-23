@@ -30,7 +30,7 @@ end
 -- Ajustes: pequeña, movible y se cierra con Escape.
 ------------------------------------------------------------------------
 
-local function Check(parent, text, key, y)
+local function Check(parent, text, key, y, tip)
     local c = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
     c:SetSize(22, 22)
     c:SetPoint("TOPLEFT", 8, y)
@@ -42,15 +42,17 @@ local function Check(parent, text, key, y)
         db[self.key] = self:GetChecked() and true or false
         ns.RefreshPanel()
     end)
+    Brand.Tip(c, text, tip, c.label)
     return c
 end
 
-local function Button(parent, text, x, onClick)
+local function Button(parent, text, x, tip, onClick)
     local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
     b:SetSize(76, 20)
     b:SetPoint("TOPLEFT", x, -84)
     b:SetText(text)
     b:SetScript("OnClick", onClick)
+    Brand.Tip(b, function(self) return self:GetText() end, tip)
     return b
 end
 
@@ -96,15 +98,15 @@ local function CreateMainFrame()
     close:SetPoint("TOPRIGHT", 1, 1)
 
     f.checks = {
-        Check(f, L.OPT_ANNOUNCE, "announce", -24),
-        Check(f, L.OPT_HOVER, "hoverOpen", -48),
+        Check(f, L.OPT_ANNOUNCE, "announce", -24, L.OPT_ANNOUNCE_TIP),
+        Check(f, L.OPT_HOVER, "hoverOpen", -48, L.OPT_HOVER_TIP),
     }
-    f.move = Button(f, L.MOVE, 8, function()
+    f.move = Button(f, L.MOVE, 8, L.MOVE_TIP, function()
         ns.SetUnlocked(not ns.IsUnlocked())
         Refresh()
     end)
-    Button(f, L.TEST, 96, function() ns.Sample() end)
-    Button(f, L.RESET, 184, function() ns.ResetPlace() end)
+    Button(f, L.TEST, 96, L.TEST_TIP, function() ns.Sample() end)
+    Button(f, L.RESET, 184, L.RESET_TIP, function() ns.ResetPlace() end)
 
     Brand.AddLogo(f)
     Brand.AddCredit(f)

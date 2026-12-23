@@ -16,9 +16,9 @@ See at a glance who picked **Need, Off-spec, Transmog, Greed or Pass** on every 
 
 ## How it works
 
-1. When a group loot roll starts, a small panel lists each item with who picked what, and who is still choosing.
+1. When a group loot roll starts, a thin bar sits right under the game's roll window. Click it to see who picked what, and who is still choosing.
 2. When the roll ends, it shows who won and with what number, and (optional) says it in your chat with the roll type: *Brakka won [item] (Need 87)*.
-3. A few seconds later the item leaves the panel. No rolls, no panel.
+3. A few seconds later it goes away. No rolls, nothing on screen.
 
 It reads the game's own loot history and **never moves or covers the game's loot windows**: no clashes with UI addons, and the locked panel ignores the mouse, so you can always click and turn the camera.
 

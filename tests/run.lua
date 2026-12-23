@@ -19,6 +19,22 @@ end
 
 -- Variables globales que existen antes de cargar el addon.
 Run(MOCK, "tests/wow_mock.lua")
+
+-- Accesibilidad: cada botón, casilla o deslizador que crea el addon tiene que
+-- decir para qué sirve al pasar el ratón. Se apunta dónde se crea cada uno.
+local controls = {}
+do
+    local create = CreateFrame
+    local KINDS = { Button = true, CheckButton = true, Slider = true }
+    function CreateFrame(kind, name, parent, template, ...)
+        local f = create(kind, name, parent, template, ...)
+        if KINDS[kind] and template ~= "UIPanelCloseButton" then -- la X de cerrar se entiende sola
+            local where = debug.traceback("", 2):match("\n%s*([%w_]+%.lua:%d+)") or "?"
+            controls[#controls + 1] = { f = f, where = where }
+        end
+        return f
+    end
+end
 local before = {}
 for k in pairs(_G) do before[k] = true end
 
@@ -101,6 +117,23 @@ for _, file in ipairs(TESTS) do
     for _, name in ipairs(names) do
         local okTest, errTest = xpcall(suite[name], debug.traceback, ns, WOW) -- con traza: dónde falló
         Report(okTest, file.path .. ": " .. name, errTest)
+    end
+end
+
+for _, c in ipairs(controls) do -- y al pasar el ratón no falla
+    local okTip, errTip = pcall(function()
+        c.f:Fire("OnEnter")
+        c.f:Fire("OnLeave")
+    end)
+    if not okTip then Report(false, "ayuda de " .. c.where, errTip) end
+end
+local told = {}
+for _, c in ipairs(controls) do
+    if not told[c.where] then
+        -- Un botón sin tamaño ni ancla no se ve: solo recibe una tecla.
+        local tip = c.f.scripts.OnEnter or c.f.hooks.OnEnter or (c.f.width == 0 and not c.f.points[1])
+        Report(tip, "ayuda al pasar el ratón", "el control creado en " .. c.where .. " sale sin ayuda")
+        told[c.where] = not tip or nil
     end
 end
 
